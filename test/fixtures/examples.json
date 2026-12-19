@@ -1,0 +1,147 @@
+{
+  "sendOtp": {
+    "201": {
+      "challengeId": "ch_example_01",
+      "expiresAt": "2026-12-17T04:05:00Z",
+      "channel": "email",
+      "destination": "persona@example.invalid",
+      "contextToken": "example-context",
+      "verificationUrl": "",
+      "verificationType": "code",
+      "appliedTtlSec": 300,
+      "appliedTtlSource": "feature.settings"
+    },
+    "202": "Processing",
+    "403": {
+      "error": "SERVICE_NOT_CONTRACTED"
+    },
+    "409": {
+      "error": "OTP_ATTEMPT_ALREADY_RECORDED"
+    },
+    "429": {
+      "error": "RATE_LIMIT_EXCEEDED",
+      "message": "Rate limit exceeded",
+      "limit": 5,
+      "current": 5,
+      "resetTime": 1797480030
+    },
+    "503": {
+      "unconfirmed": {
+        "value": {
+          "error": "OTP_PUBLISH_UNCONFIRMED"
+        }
+      },
+      "unavailable": {
+        "value": {
+          "error": "CONTRACT_STATUS_UNAVAILABLE"
+        }
+      }
+    }
+  },
+  "verifyOtp": {
+    "200": {
+      "new": {
+        "value": {
+          "challengeId": "ch_example_01",
+          "message": "Challenge verified successfully",
+          "assertionToken": "example-assertion"
+        }
+      },
+      "prior": {
+        "value": {
+          "challengeId": "ch_example_01",
+          "message": "Challenge already verified"
+        }
+      }
+    },
+    "401": {
+      "error": "INVALID_CODE",
+      "message": "Invalid challenge code",
+      "attemptsLeft": 2
+    },
+    "403": {
+      "error": "CHALLENGE_FAILED"
+    },
+    "404": {
+      "error": "MISSING_CHALLENGE"
+    },
+    "410": {
+      "error": "CHALLENGE_EXPIRED",
+      "message": "Challenge expired"
+    }
+  },
+  "validateAssertion": {
+    "200": {
+      "valid": true,
+      "challengeId": "ch_example_01",
+      "tenantId": "tenant-example",
+      "apiClientId": "client-example",
+      "purpose": "inicio de sesión",
+      "status": "verified",
+      "verifiedAt": 1797480060
+    },
+    "400": {
+      "error": "MISSING_TOKEN"
+    },
+    "401": {
+      "error": "INVALID_TOKEN"
+    },
+    "403": {
+      "error": "CHALLENGE_NOT_VERIFIED"
+    },
+    "404": {
+      "error": "CHALLENGE_NOT_FOUND"
+    }
+  },
+  "resendOtp": {
+    "200": {
+      "challengeId": "ch_example_01",
+      "expiresAt": "2026-12-17T04:05:00Z",
+      "channel": "email",
+      "destination": "persona@example.invalid",
+      "contextToken": "example-context",
+      "verificationUrl": "",
+      "resendCount": 1
+    },
+    "202": "Processing",
+    "403": {
+      "error": "SERVICE_NOT_CONTRACTED"
+    },
+    "404": {
+      "error": "NOT_FOUND"
+    },
+    "409": {
+      "error": "OTP_ATTEMPT_ALREADY_RECORDED"
+    },
+    "429": {
+      "error": "RESEND_COOLDOWN",
+      "message": "Please wait 30s before resending",
+      "retryAfterSeconds": 30
+    },
+    "503": {
+      "unconfirmed": {
+        "value": {
+          "error": "OTP_PUBLISH_UNCONFIRMED"
+        }
+      },
+      "unavailable": {
+        "value": {
+          "error": "CONTRACT_STATUS_UNAVAILABLE"
+        }
+      }
+    }
+  },
+  "cancelOtp": {
+    "200": {
+      "challengeId": "ch_example_01",
+      "status": "CANCELLED"
+    },
+    "404": {
+      "error": "NOT_FOUND"
+    },
+    "409": {
+      "error": "INVALID_STATUS",
+      "currentStatus": "VERIFIED"
+    }
+  }
+}
