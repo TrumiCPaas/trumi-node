@@ -6,7 +6,7 @@ import { join } from 'node:path'
 export function checkSource(dir, vectors, examples) {
   const spec = JSON.parse(readFileSync(join(dir, 'trumi-otp.json')))
   assert.equal(spec.info.version, '0.1.0-rc.4')
-  assert.deepEqual(vectors, JSON.parse(readFileSync(join(dir, 'vectores.json'))))
+  assert.deepEqual(vectors, JSON.parse(readFileSync(join(dir, 'vectors.json'))))
   assert.equal(Object.keys(spec.paths).length, vectors.vectors.length)
   assert.deepEqual(spec.components.schemas.Send.properties.channel.enum, ['email', 'sms', 'whatsapp'])
   const actual = {}

@@ -47,14 +47,14 @@ export type ErrorKind =
 export type ErrorCode = (typeof knownCauses)[number] | Uppercase<ErrorKind>
 
 const descriptions: Record<ErrorKind, string> = {
-  config: 'Configuración incompleta o no válida.',
-  input: 'Revisá los datos de la operación.',
-  http: 'La API no confirmó la operación.',
-  pending: 'Resultado incierto. Conservá la clave y conciliá el estado antes de decidir cómo seguir.',
-  network: 'No se pudo confirmar el resultado de la solicitud.',
-  timeout: 'Se agotó el tiempo de espera. El resultado sigue sin confirmar.',
-  protocol: 'Respuesta inesperada de la API.',
-  session: 'La aserción no corresponde a la sesión.'
+  config: 'The SDK configuration is incomplete or invalid.',
+  input: 'Check the input for this operation.',
+  http: 'The API did not confirm the operation.',
+  pending: 'The outcome is uncertain. Keep the idempotency key and check the operation status before proceeding.',
+  network: 'A network error prevented confirmation of the request.',
+  timeout: 'The request timed out. The outcome is still unknown.',
+  protocol: 'The API returned an unexpected response.',
+  session: 'The assertion does not match the session.'
 }
 
 export class TrumiError extends Error {

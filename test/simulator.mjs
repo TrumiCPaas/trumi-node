@@ -7,9 +7,9 @@ import { fake } from './local-fetch.mjs'
 export const trusted = Object.freeze({
   tenantId: 'example-tenant',
   apiClientId: 'example-client',
-  purpose: 'inicio de sesión'
+  purpose: 'login'
 })
-export const destination = 'persona@example.invalid'
+export const destination = 'person@example.invalid'
 const code = () => String(randomInt(100000, 1000000))
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex')
 

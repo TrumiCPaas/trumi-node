@@ -15,7 +15,7 @@ async function setup(t) {
   return { sim, client, create: (key) => start(client, trusted, destination, key) }
 }
 
-test('Servidor · envío, verificación y validación de la misma sesión', async (t) => {
+test('Server · send, verify and validate a code in the same session', async (t) => {
   const { sim, client, create } = await setup(t)
   const session = await create('login-1')
   const input = sim.codeFor(session.challengeId)
@@ -30,12 +30,12 @@ test('Servidor · envío, verificación y validación de la misma sesión', asyn
   assert.equal(previous.reason, 'previously_verified')
   assert.equal(sim.calls.filter((c) => c.action === 'validate-assertion').length, 1)
 })
-test('Servidor · misma clave en la repetición y otra para el reenvío', async (t) => {
+test('Server · reuse the same key for a replay and a new key for a resend', async (t) => {
   const { client, create, sim } = await setup(t)
   const first = await create('login-2')
   const replay = await create('login-2')
   assert.equal(replay.challengeId, first.challengeId)
-  await assert.rejects(start(client, trusted, 'otro@example.invalid', 'login-2'), { status: 409 })
+  await assert.rejects(start(client, trusted, 'another@example.invalid', 'login-2'), { status: 409 })
   const pending = await create('login-3')
   const attempt = newResendAttempt(pending)
   const resent = await resend(client, attempt)
@@ -58,7 +58,7 @@ test('Servidor · misma clave en la repetición y otra para el reenvío', async 
   await assert.rejects(client.otp.cancel(separate), { status: 409 })
   assert.ok(sim.calls.filter((c) => ['send', 'resend'].includes(c.action)).every((c) => c.test))
 })
-test('Servidor · un solo intento ante código erróneo o vencido', async (t) => {
+test('Server · make only one attempt for an invalid or expired code', async (t) => {
   const { client, create, sim } = await setup(t)
   const session = await create('login-5')
   await assert.rejects(finish(client, session, '000000'), { code: 'INVALID_CODE', attemptsLeft: 2 })
@@ -67,7 +67,7 @@ test('Servidor · un solo intento ante código erróneo o vencido', async (t) =>
   await assert.rejects(finish(client, session, '000000'), { status: 410 })
   assert.equal(sim.calls.filter((c) => c.action === 'verify').length, 2)
 })
-test('Servidor · rechaza una aserción válida vinculada a otro cliente', async (t) => {
+test('Server · reject a valid assertion bound to another client', async (t) => {
   const { client, create, sim } = await setup(t)
   const session = await create('login-6')
   await assert.rejects(
@@ -76,7 +76,7 @@ test('Servidor · rechaza una aserción válida vinculada a otro cliente', async
   )
 })
 
-test('Servidor simulado · 409 de texto plano al reutilizar la clave con otro ID, sin repetir', async (t) => {
+test('Simulated server · reusing a key with another ID returns a plain-text 409 without retries', async (t) => {
   const { client, create, sim } = await setup(t)
   const first = await create('start-1')
   const second = await create('start-2')

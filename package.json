@@ -1,7 +1,7 @@
 {
   "name": "@trumi/sdk",
   "version": "0.1.0-rc.4",
-  "description": "OTP de Trumi para servidores Node.js",
+  "description": "Trumi SDK for sending and verifying one-time codes on Node.js servers",
   "private": true,
   "license": "MIT",
   "repository": {

@@ -1,9 +1,9 @@
-# Cómo contribuir
+# Contributing
 
-Para señalar un error o proponer una mejora, revisá los [issues abiertos](https://github.com/TrumiCPaas/trumi-node/issues). Si tu propuesta es nueva, indicá qué querés lograr, qué ocurrió y cómo reproducirlo.
+Check the [open issues](https://github.com/TrumiCPaas/trumi-node/issues) before reporting a bug or suggesting an improvement. For a new issue, describe what you expected, what happened, and how to reproduce it.
 
-Para enviar una corrección, creá una rama en tu copia del repositorio y abrí un pull request hacia `main`. Explicá el cambio y cómo lo verificaste. Revisá los enlaces en la vista previa y usá datos ficticios en los ejemplos.
+Create a branch in your fork and open a pull request against `main`. Explain what changed and how you tested it. Check links in the preview and use synthetic data in examples.
 
-Antes de enviar cambios, ejecutá `npm ci --ignore-scripts` y `npm run check` desde la raíz con Node.js 22 o 24. Si modificás una operación del SDK, incluí una prueba con el simulador o con los ejemplos de respuesta de la API. Las pruebas deben poder ejecutarse sin credenciales ni envíos.
+Run `npm ci --ignore-scripts` and `npm run check` from the repository root using Node.js 22 or 24. If you change an SDK operation, add a test using the local simulator or sample API responses. All tests must run without credentials or live deliveries.
 
-Si el problema afecta a la seguridad, usá el [canal privado](SECURITY.md).
+For security issues, follow the [private reporting process](SECURITY.md).

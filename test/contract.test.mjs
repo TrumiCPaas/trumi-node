@@ -7,10 +7,10 @@ import { checkSource } from './contract-source.mjs'
 import { Trumi, TrumiError } from '@trumi/sdk'
 
 const load = (file) => JSON.parse(readFileSync(new URL('./fixtures/' + file + '.json', import.meta.url)))
-const fixture = load('vectores')
+const fixture = load('vectors')
 const examples = load('examples')
 test('OpenAPI · pinned vectors cover the five OTP operations', () => {
-  const bytes = readFileSync(new URL('./fixtures/vectores.json', import.meta.url))
+  const bytes = readFileSync(new URL('./fixtures/vectors.json', import.meta.url))
   assert.equal(
     createHash('sha256').update(bytes).digest('hex'),
     'd0f27372479b86dd9f3412b0102e4ea26fd7743a282b29af2b28f48f7667bbe4'
@@ -297,7 +297,7 @@ for (const i of [0, 3]) {
     await assert.rejects(i === 0 ? otp.send(send, opts) : otp.resend(challenge, opts), (e) => {
       assert.equal(e.kind, 'pending')
       assert.equal(e.status, 202)
-      assert.match(e.message, /incierto/)
+      assert.match(e.message, /uncertain/)
       assert.ok(!inspect(e).includes(opts.idempotencyKey))
       return true
     })

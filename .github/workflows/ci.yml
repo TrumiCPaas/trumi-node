@@ -27,7 +27,7 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           package-manager-cache: false
-      - name: Instalar herramientas de desarrollo
+      - name: Install development tools
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Compilar y probar el paquete desde una instalación limpia
+      - name: Build and test the package in a clean installation
         run: npm run check
